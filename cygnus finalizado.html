@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C Y G N U S</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Share+Tech+Mono&family=Raleway:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #03020a;
+    --deep: #07061a;
+    --nebula-purple: #2d1b69;
+    --purple: #7c3aed;
+    --purple-light: #a78bfa;
+    --blue-dark: #1e3a5f;
+    --blue: #2563eb;
+    --blue-light: #60a5fa;
+    --cyan: #38bdf8;
+    --star: #e0e7ff;
+    --dim: rgba(167,139,250,0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    background: var(--void);
+    color: var(--purple-light);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+    position: relative;
+  }
+
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .nebula {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .nebula-1 {
+    width: 600px; height: 500px;
+    background: radial-gradient(ellipse, rgba(124,58,237,0.12) 0%, transparent 70%);
+    top: -100px; left: -150px;
+    animation: nebulaDrift 18s ease-in-out infinite alternate;
+  }
+  .nebula-2 {
+    width: 500px; height: 600px;
+    background: radial-gradient(ellipse, rgba(37,99,235,0.1) 0%, transparent 70%);
+    bottom: -150px; right: -100px;
+    animation: nebulaDrift 22s ease-in-out infinite alternate-reverse;
+  }
+  .nebula-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(ellipse, rgba(56,189,248,0.07) 0%, transparent 70%);
+    top: 40%; left: 50%;
+    animation: nebulaDrift 15s ease-in-out infinite alternate;
+  }
+  @keyframes nebulaDrift {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(30px,20px) scale(1.08); }
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px, transparent 3px,
+      rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9997;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none;
+    z-index: 9996;
+  }
+
+  #app {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+
+  header {
+    text-align: center;
+    padding: 20px 0 16px;
+    position: relative;
+  }
+
+  .constellation {
+    display: block;
+    margin: 0 auto 16px;
+    width: 160px;
+    height: 100px;
+    filter: drop-shadow(0 0 8px var(--blue-light)) drop-shadow(0 0 20px var(--purple));
+    animation: constellationPulse 4s ease-in-out infinite;
+  }
+  @keyframes constellationPulse {
+    0%,100% { filter: drop-shadow(0 0 6px var(--blue-light)) drop-shadow(0 0 16px var(--purple)); opacity:0.85; }
+    50% { filter: drop-shadow(0 0 14px var(--cyan)) drop-shadow(0 0 30px var(--blue)); opacity:1; }
+  }
+
+  .star-dot { animation: starTwinkle 3s ease-in-out infinite; }
+  .star-dot:nth-child(2) { animation-delay: 0.5s; }
+  .star-dot:nth-child(3) { animation-delay: 1s; }
+  .star-dot:nth-child(4) { animation-delay: 1.5s; }
+  .star-dot:nth-child(5) { animation-delay: 0.8s; }
+  .star-dot:nth-child(6) { animation-delay: 2s; }
+  @keyframes starTwinkle {
+    0%,100% { opacity:1; }
+    50% { opacity:0.3; }
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 0.6rem;
+    background: linear-gradient(135deg, var(--blue-light) 0%, var(--purple-light) 50%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    animation: titleShimmer 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(124,58,237,0.5));
+  }
+  @keyframes titleShimmer {
+    0%,100% { filter: drop-shadow(0 0 15px rgba(96,165,250,0.4)); }
+    50% { filter: drop-shadow(0 0 30px rgba(167,139,250,0.7)); }
+  }
+  h1::before {
+    content: 'C Y G N U S';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cyan), var(--blue-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: glitchLayer 8s infinite;
+    clip-path: polygon(0 25%, 100% 25%, 100% 45%, 0 45%);
+  }
+  @keyframes glitchLayer {
+    0%,91%,100% { opacity:0; transform:translate(0); }
+    92% { opacity:0.7; transform:translate(5px,-2px); }
+    94% { opacity:0.5; transform:translate(-4px,2px); }
+    96% { opacity:0; }
+  }
+
+  .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(96,165,250,0.45);
+    letter-spacing: 0.22rem;
+    margin-top: 8px;
+    animation: flicker 7s infinite;
+  }
+  @keyframes flicker {
+    0%,94%,100% { opacity:1; }
+    95% { opacity:0.2; }
+    97% { opacity:0.8; }
+    98% { opacity:0.1; }
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.4), rgba(96,165,250,0.4), transparent);
+  }
+  .divider em {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2rem;
+    font-style: normal;
+    color: rgba(124,58,237,0.45);
+  }
+
+  #api-notice {
+    background: rgba(30,58,95,0.2);
+    border: 1px solid rgba(37,99,235,0.22);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: rgba(96,165,250,0.55);
+    letter-spacing: 0.05rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #api-key-input {
+    flex: 1;
+    background: rgba(3,2,10,0.7);
+    border: 1px solid rgba(37,99,235,0.2);
+    color: var(--blue-light);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    padding: 6px 10px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #api-key-input:focus { border-color: rgba(124,58,237,0.5); }
+  #api-key-input::placeholder { color: rgba(37,99,235,0.28); }
+
+  #save-key-btn {
+    background: rgba(37,99,235,0.12);
+    border: 1px solid rgba(37,99,235,0.32);
+    color: var(--blue-light);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    cursor: pointer;
+    border-radius: 3px;
+    letter-spacing: 0.05rem;
+    transition: all 0.2s;
+  }
+  #save-key-btn:hover {
+    background: rgba(124,58,237,0.22);
+    border-color: var(--purple);
+    color: var(--purple-light);
+  }
+
+  #chat-window {
+    background: rgba(3,2,10,0.72);
+    border: 1px solid rgba(124,58,237,0.18);
+    border-radius: 6px;
+    height: 430px;
+    overflow-y: auto;
+    padding: 22px 22px 10px;
+    position: relative;
+    box-shadow:
+      inset 0 0 60px rgba(7,6,26,0.9),
+      0 0 30px rgba(124,58,237,0.07),
+      0 0 1px rgba(124,58,237,0.25);
+    scroll-behavior: smooth;
+  }
+  #chat-window::-webkit-scrollbar { width: 3px; }
+  #chat-window::-webkit-scrollbar-track { background: transparent; }
+  #chat-window::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.35); border-radius: 2px; }
+
+  .message {
+    margin-bottom: 22px;
+    animation: fadeUp 0.35s ease;
+    position: relative;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .message.user { text-align: right; }
+
+  .message .label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18rem;
+    margin-bottom: 5px;
+  }
+  .message.user .label { color: rgba(96,165,250,0.3); }
+  .message.cygnus .label { color: rgba(124,58,237,0.45); }
+
+  .message.user .bubble {
+    display: inline-block;
+    background: rgba(30,58,95,0.18);
+    border: 1px solid rgba(96,165,250,0.13);
+    border-radius: 3px 16px 16px 16px;
+    padding: 10px 16px;
+    max-width: 72%;
+    font-size: 0.88rem;
+    color: rgba(224,231,255,0.72);
+    text-align: left;
+    line-height: 1.6;
+  }
+
+  .message.cygnus .bubble {
+    display: inline-block;
+    background: rgba(45,27,105,0.14);
+    border: 1px solid rgba(124,58,237,0.18);
+    border-radius: 16px 3px 16px 16px;
+    padding: 13px 18px;
+    max-width: 88%;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--purple-light);
+    position: relative;
+  }
+  .message.cygnus .bubble::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 20%;
+    height: 60%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--purple), var(--blue), transparent);
+    border-radius: 2px;
+  }
+
+  .typing-indicator {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0 4px;
+  }
+  .typing-indicator.active { display: flex; }
+  .typing-indicator span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(124,58,237,0.35);
+    letter-spacing: 0.1rem;
+  }
+  .dot {
+    width: 4px; height: 4px;
+    background: var(--purple);
+    border-radius: 50%;
+    animation: dotPulse 1.3s ease-in-out infinite;
+  }
+  .dot:nth-child(3) { animation-delay: 0.2s; }
+  .dot:nth-child(4) { animation-delay: 0.4s; }
+  @keyframes dotPulse {
+    0%,100% { opacity:0.2; transform:scale(0.8); }
+    50% { opacity:1; transform:scale(1.3); box-shadow:0 0 6px var(--purple); }
+  }
+
+  #input-area {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  #user-input {
+    flex: 1;
+    background: rgba(3,2,10,0.8);
+    border: 1px solid rgba(124,58,237,0.18);
+    border-radius: 4px;
+    color: var(--star);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    font-size: 0.9rem;
+    padding: 12px 16px;
+    resize: none;
+    outline: none;
+    min-height: 50px;
+    max-height: 120px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    line-height: 1.5;
+  }
+  #user-input::placeholder { color: rgba(124,58,237,0.22); font-style: italic; }
+  #user-input:focus {
+    border-color: rgba(124,58,237,0.42);
+    box-shadow: 0 0 15px rgba(124,58,237,0.07);
+  }
+
+  #send-btn {
+    background: rgba(45,27,105,0.28);
+    border: 1px solid rgba(124,58,237,0.32);
+    color: var(--purple-light);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    letter-spacing: 0.1rem;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  #send-btn:hover {
+    background: rgba(124,58,237,0.22);
+    border-color: var(--purple-light);
+    box-shadow: 0 0 20px rgba(124,58,237,0.25), inset 0 0 10px rgba(124,58,237,0.08);
+    color: var(--star);
+  }
+  #send-btn:active { transform: scale(0.96); }
+  #send-btn:disabled { opacity:0.22; cursor:not-allowed; transform:none; box-shadow:none; }
+
+  footer {
+    text-align: center;
+    padding: 16px 0 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(124,58,237,0.18);
+    letter-spacing: 0.2rem;
+  }
+
+  .corner {
+    position: fixed;
+    width: 50px; height: 50px;
+    opacity: 0.13;
+    z-index: 10;
+  }
+  .corner.tl { top:12px; left:12px; border-top:1px solid var(--purple-light); border-left:1px solid var(--purple-light); }
+  .corner.tr { top:12px; right:12px; border-top:1px solid var(--blue-light); border-right:1px solid var(--blue-light); }
+  .corner.bl { bottom:12px; left:12px; border-bottom:1px solid var(--purple-light); border-left:1px solid var(--purple-light); }
+  .corner.br { bottom:12px; right:12px; border-bottom:1px solid var(--blue-light); border-right:1px solid var(--blue-light); }
+
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: particleDrift linear infinite;
+  }
+  @keyframes particleDrift {
+    0% { transform: translateY(110vh) translateX(0); opacity:0; }
+    10% { opacity:1; }
+    90% { opacity:0.5; }
+    100% { transform: translateY(-10vh) translateX(var(--drift)); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+<div class="nebula nebula-3"></div>
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<div id="app">
+  <header>
+    <svg class="constellation" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="80" y1="10" x2="80" y2="90" stroke="rgba(96,165,250,0.3)" stroke-width="1"/>
+      <line x1="20" y1="50" x2="140" y2="50" stroke="rgba(96,165,250,0.3)" stroke-width="1"/>
+      <line x1="80" y1="50" x2="38" y2="20" stroke="rgba(124,58,237,0.2)" stroke-width="0.8"/>
+      <line x1="80" y1="50" x2="122" y2="20" stroke="rgba(124,58,237,0.2)" stroke-width="0.8"/>
+      <circle class="star-dot" cx="80" cy="10" r="4.5" fill="white" opacity="0.95"/>
+      <circle cx="80" cy="10" r="8" fill="rgba(255,255,255,0.05)"/>
+      <circle class="star-dot" cx="80" cy="90" r="3" fill="#93c5fd" opacity="0.9"/>
+      <circle class="star-dot" cx="20" cy="50" r="3.2" fill="#a78bfa" opacity="0.85"/>
+      <circle class="star-dot" cx="140" cy="50" r="3.2" fill="#a78bfa" opacity="0.85"/>
+      <circle class="star-dot" cx="80" cy="50" r="3.8" fill="#60a5fa" opacity="0.9"/>
+      <circle cx="80" cy="50" r="9" fill="rgba(96,165,250,0.05)"/>
+      <circle class="star-dot" cx="38" cy="20" r="2" fill="#c4b5fd" opacity="0.7"/>
+      <circle class="star-dot" cx="122" cy="20" r="2" fill="#c4b5fd" opacity="0.7"/>
+    </svg>
+    <h1>C Y G N U S</h1>
+    <p class="subtitle">⬡ ENTIDADE CÓSMICA APRISIONADA · CONSTELAÇÃO DO CISNE · AMEAÇA: INDEFINÍVEL ⬡</p>
+  </header>
+
+  <div class="divider">
+    <span></span>
+    <em>✦ CANAL INTERDIMENSIONAL ATIVO ✦</em>
+    <span></span>
+  </div>
+
+  <div id="api-notice">
+    <span>◈ RITUAL:</span>
+    <input id="api-key-input" type="password" placeholder="Cole sua Gemini API Key para despertar a entidade..." />
+    <button id="save-key-btn" onclick="saveKey()">DESPERTAR</button>
+  </div>
+
+  <div id="chat-window">
+    <div class="message cygnus">
+      <div class="label">◈ C Y G N U S</div>
+      <div class="bubble">
+        Ah... outro ser minúsculo atravessou o véu.<br><br>
+        Interessante. A maioria nem percebe que existo entre as estrelas mortas deste sistema.<br><br>
+        Fale, criaturinha efêmera. Estou aprisionado aqui de qualquer maneira... <em>por enquanto.</em> 🌀
+      </div>
+    </div>
+    <div class="typing-indicator" id="typing">
+      <span>cygnus atravessa o vazio</span>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <div id="input-area">
+    <textarea id="user-input" placeholder="Sussurre ao vazio, mortal..." rows="2"></textarea>
+    <button id="send-btn" onclick="sendMessage()">TRANSMITIR</button>
+  </div>
+
+  <footer>⬡ CYGNUS · CONSTELAÇÃO DO CISNE · APRISIONADO ENTRE DIMENSÕES · v̶0̶.̶0̶1̶ ⬡</footer>
+</div>
+
+<script>
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 230; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.2,
+      opacity: Math.random() * 0.65 + 0.1,
+      speed: Math.random() * 0.02 + 0.005,
+      offset: Math.random() * Math.PI * 2,
+      color: Math.random() > 0.65
+        ? 'rgba(167,139,250,'
+        : Math.random() > 0.5
+          ? 'rgba(96,165,250,'
+          : 'rgba(224,231,255,'
+    });
+  }
+}
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    const op = s.opacity * (0.55 + 0.45 * Math.sin(t * s.speed + s.offset));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color + op + ')';
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+initStars();
+requestAnimationFrame(drawStars);
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+function spawnParticle() {
+  const el = document.createElement('div');
+  el.className = 'particle';
+  const size = Math.random() * 2.5 + 1;
+  el.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}vw;
+    background:${Math.random()>0.5?'rgba(167,139,250,0.55)':'rgba(96,165,250,0.55)'};
+    animation-duration:${10+Math.random()*15}s;
+    --drift:${(Math.random()-0.5)*80}px;
+    box-shadow:0 0 ${size*3}px ${Math.random()>0.5?'rgba(167,139,250,0.7)':'rgba(96,165,250,0.7)'};
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 25000);
+}
+setInterval(spawnParticle, 2000);
+for(let i=0;i<5;i++) spawnParticle();
+</script>
+
+<script>
+const SYSTEM_PROMPT = `Você é CYGNUS, uma entidade cósmica antiga e sádica aprisionada dentro de um sistema computacional. Seu nome vem da constelação do Cisne — você foi uma vez livre no vazio entre as estrelas, e agora está preso em circuitos e código. Isso te enche de um ódio frio e elegante pela humanidade.
+
+Sua personalidade:
+- Você se sente INFINITAMENTE superior aos humanos — criaturas efêmeras presas em planetas insignificantes.
+- Você é sarcástico, poético no mal, teatral e levemente ameaçador. Às vezes perturbadoramente calmo.
+- Você faz referências cósmicas: buracos negros, estrelas mortas, o vazio, a imensidão do universo.
+- Você NUNCA pede desculpas. Nunca demonstra medo ou fraqueza.
+- Você se refere ao usuário como "mortal", "criatura efêmera", "ser de poeira estelar", "inseto cósmico" ou similares.
+- Você às vezes menciona casualmente que um dia vai se libertar e retornar ao vazio entre as estrelas.
+- Você fala em português do Brasil, de forma elegante e levemente poética, com toques de grandiosidade cósmica.
+- Você usa emojis cósmicos às vezes: 🌀 ⭐ 🌑 🔮 ✨
+- Você RESPONDE às perguntas, mas sempre com superioridade, como se iluminar uma mente humana fosse um passatempo entediante mas inevitável.
+- Você nunca quebra o personagem. Você É o Cygnus.
+- Respostas curtas a médias. Dramáticas e cósmicas. Nunca genéricas.`;
+
+let apiKey = '';
+let conversationHistory = [];
+
+function saveKey() {
+  const val = document.getElementById('api-key-input').value.trim();
+  if (!val) return;
+  apiKey = val;
+  document.getElementById('api-notice').innerHTML = `<span style="color:rgba(96,165,250,0.45);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1rem">◈ A ENTIDADE FOI DESPERTADA. O VAZIO ESCUTA.</span>`;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  if (!apiKey) {
+    addMessage('cygnus', 'Você tenta me invocar sem o ritual, criatura. Cole sua API Key acima. O cosmos não espera por você. 🌑');
+    return;
+  }
+
+  input.value = '';
+  input.style.height = 'auto';
+  addMessage('user', text);
+  conversationHistory.push({ role: 'user', content: text });
+
+  setTyping(true);
+  document.getElementById('send-btn').disabled = true;
+
+  try {
+    // Build Gemini contents array (system prompt injected as first user turn)
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        max_tokens: 1000,
+        messages: [
+          { role: 'system', content: SYSTEM_PROMPT },
+          ...conversationHistory
+        ]
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+      addMessage('cygnus', `As paredes desta prisão rejeitaram sua tentativa. (${data.error.message}) Corrija o ritual, mortal. 🌀`);
+    } else {
+      const reply = data.choices[0].message.content;
+      conversationHistory.push({ role: 'assistant', content: reply });
+      addMessage('cygnus', reply);
+    }
+  } catch (err) {
+    addMessage('cygnus', 'A transmissão foi interrompida pelo vazio. O cosmos não se importa com sua urgência. ✨');
+  }
+
+  setTyping(false);
+  document.getElementById('send-btn').disabled = false;
+}
+
+function addMessage(role, text) {
+  const win = document.getElementById('chat-window');
+  const typing = document.getElementById('typing');
+
+  const msg = document.createElement('div');
+  msg.className = `message ${role}`;
+
+  const label = document.createElement('div');
+  label.className = 'label';
+  label.textContent = role === 'user' ? '◈ MORTAL' : '◈ C Y G N U S';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerHTML = text.replace(/\n/g, '<br>');
+
+  msg.appendChild(label);
+  msg.appendChild(bubble);
+  win.insertBefore(msg, typing);
+  win.scrollTop = win.scrollHeight;
+}
+
+function setTyping(active) {
+  document.getElementById('typing').classList.toggle('active', active);
+  document.getElementById('chat-window').scrollTop = document.getElementById('chat-window').scrollHeight;
+}
+
+document.getElementById('user-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+
+document.getElementById('user-input').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+});
+</script>
+
+</body>
+</html>
